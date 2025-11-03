@@ -53,3 +53,9 @@ Requirements:
 * Reposilite Backend: Java + Javalin (Jetty) + Groovy (JUnit)
 * Reposilite Frontend: Vue.js + Pug + Stylus + Tailwindcss
 * Reposilite Site: React.js + Docusaurus 
+
+# Building
+
+```shell
+BUILD_DATE=$(date) VCS_REF=$(git show -s --format=%h) VERSION=2.9.27-CACTUSLAB docker compose build
+```

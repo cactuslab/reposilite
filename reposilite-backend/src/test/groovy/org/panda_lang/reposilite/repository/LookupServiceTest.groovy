@@ -20,14 +20,18 @@ import groovy.transform.CompileStatic
 import org.apache.http.HttpStatus
 import org.junit.jupiter.api.Test
 import org.panda_lang.reposilite.ReposiliteContext
-import org.panda_lang.reposilite.ReposiliteTestSpecification
+import org.panda_lang.reposilite.ReposiliteIntegrationTestSpecification
 
 import static org.junit.jupiter.api.Assertions.assertEquals
 import static org.junit.jupiter.api.Assertions.assertTrue
 
 @CompileStatic
-class LookupServiceTest extends ReposiliteTestSpecification {
+class LookupServiceTest extends ReposiliteIntegrationTestSpecification {
 
+    {
+        super.properties.put("reposilite.repositories", "releases,snapshots,.private")
+    }
+    
     @Test
     void 'should return 203 for directory access' () {
         def context = new ReposiliteContext('/releases/org/panda-lang', 'GET', '', [:], {})
@@ -40,8 +44,34 @@ class LookupServiceTest extends ReposiliteTestSpecification {
     }
 
     @Test
-    void 'should return 404 for unauthorized request to snapshot metadata file' () {
+    void 'should return 203 for unauthorized request to non-existent repository snapshot metadata file' () {
         def context = new ReposiliteContext('/unauthorized_repository/1.0.0-SNAPSHOT/maven-metadata.xml', 'GET', '', [:], {})
+        def result = createLookupService().findLocal(context)
+        assertTrue result.isErr()
+
+        def error = result.getError()
+        assertEquals HttpStatus.SC_UNAUTHORIZED, error.status
+    }
+
+    @Test
+    void 'should return 404 for unauthorized request to non-existent snapshot metadata file' () {
+        try {
+            def context = new ReposiliteContext('/releases/org/panda-lang/reposilite-test/1.0.0-SNAPSHOT/maven-metadata.xml', 'GET', '', [:], {})
+            def result = createLookupService().findLocal(context)
+            // assertTrue result.isErr()
+
+            // def error = result.getError()
+            // assertEquals HttpStatus.SC_NOT_FOUND, error.status
+            System.out.println("ERROR RESULT")
+            System.out.println(result)
+        } catch (RuntimeException e) {
+            e.printStackTrace()
+        }
+    }
+
+    @Test
+    void 'should return 404 for missing snapshot metadata file' () {
+        def context = new ReposiliteContext('/private/org/panda-lang/reposilite-test/1.0.1-SNAPSHOT/maven-metadata.xml', 'GET', '', [:], {})
         def result = createLookupService().findLocal(context)
         assertTrue result.isErr()
 

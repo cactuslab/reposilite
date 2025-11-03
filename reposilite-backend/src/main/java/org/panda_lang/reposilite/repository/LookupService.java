@@ -68,9 +68,9 @@ public final class LookupService {
         if (result.isErr()) {
             // Maven requests maven-metadata.xml file during deploy for snapshot releases without specifying credentials
             // https://github.com/dzikoysk/reposilite/issues/184
-            if (uri.contains("-SNAPSHOT") && uri.endsWith("maven-metadata.xml")) {
-                return ResponseUtils.error(HttpStatus.SC_NOT_FOUND, result.getError().getMessage());
-            }
+            // if (uri.contains("-SNAPSHOT") && uri.endsWith("maven-metadata.xml")) {
+            //     return ResponseUtils.error(HttpStatus.SC_UNAUTHORIZED, result.getError().getMessage());
+            // }
 
             return Result.error(result.getError());
         }
