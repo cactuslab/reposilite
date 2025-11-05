@@ -58,4 +58,5 @@ Requirements:
 
 ```shell
 BUILD_DATE=$(date) VCS_REF=$(git show -s --format=%h) VERSION=2.9.27-CACTUSLAB docker compose build
+docker compose push
 ```

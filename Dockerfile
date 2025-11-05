@@ -1,5 +1,5 @@
 # Build stage
-FROM maven:3.6.3-openjdk-14-slim AS build
+FROM maven:3-eclipse-temurin-11-alpine AS build
 COPY ./ /app/
 RUN mvn -f /app/pom.xml clean package
 
@@ -18,10 +18,10 @@ LABEL org.label-schema.build-date=$BUILD_DATE \
       org.label-schema.schema-version="1.0"
 
 # Run stage
-FROM openjdk:15-alpine
+FROM eclipse-temurin:8-alpine
 RUN apk add --no-cache mailcap
 WORKDIR /app
 RUN mkdir -p /app/data
 VOLUME /app/data
 COPY --from=build /app/reposilite-backend/target/reposilite*.jar reposilite.jar
-ENTRYPOINT exec java $JAVA_OPTS -jar reposilite.jar -wd=/app/data $REPOSILITE_OPTS
+ENTRYPOINT ["sh", "-c", "exec java $JAVA_OPTS -jar reposilite.jar -wd=/app/data $REPOSILITE_OPTS"]

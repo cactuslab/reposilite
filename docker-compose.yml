@@ -2,6 +2,7 @@ version: "3.9"
 services:
   reposilite:
     image: karlvr/reposilite:2.9.27-CACTUSLAB
+    platform: linux/amd64
     build:
       context: .
       dockerfile: Dockerfile
