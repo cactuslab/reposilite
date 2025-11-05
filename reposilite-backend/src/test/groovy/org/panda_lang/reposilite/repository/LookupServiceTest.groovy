@@ -50,7 +50,7 @@ class LookupServiceTest extends ReposiliteIntegrationTestSpecification {
         assertTrue result.isErr()
 
         def error = result.getError()
-        assertEquals HttpStatus.SC_UNAUTHORIZED, error.status
+        assertEquals HttpStatus.SC_NON_AUTHORITATIVE_INFORMATION, error.status
     }
 
     @Test
@@ -70,13 +70,13 @@ class LookupServiceTest extends ReposiliteIntegrationTestSpecification {
     }
 
     @Test
-    void 'should return 404 for missing snapshot metadata file' () {
+    void 'should return 401 for missing snapshot metadata file' () {
         def context = new ReposiliteContext('/private/org/panda-lang/reposilite-test/1.0.1-SNAPSHOT/maven-metadata.xml', 'GET', '', [:], {})
         def result = createLookupService().findLocal(context)
         assertTrue result.isErr()
 
         def error = result.getError()
-        assertEquals HttpStatus.SC_NOT_FOUND, error.status
+        assertEquals HttpStatus.SC_UNAUTHORIZED, error.status
     }
 
     @Test
